@@ -2,13 +2,14 @@
 // Rebuilt 24 Dec 2026 with a revised entry and stricter validation.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-const ENTRY = "Sorry, I toured floors 3 to 11 empty because yesterday you mashed 'close' on Mrs. Alvarez and her walker; I keep receipts, and today I collected.";
+const ENTRY = "Sorry, I toured floors 3 to 11 empty because yesterday you mashed 'close' on Mrs. Alvarez and her walker; I keep receipts, and today I collected in full.";
 const MAX = 160;
 function validate(s: string): string {
   if (!s.trim()) throw new Error("empty entry");
   if (s.length > MAX) throw new Error(`entry is ${s.length} chars, limit ${MAX}`);
   if (/[\r\n]/.test(s)) throw new Error("must be one line");
   if (!/\bI\b/.test(s)) throw new Error("first-person voice required");
+  if (s !== s.trim()) throw new Error("no leading or trailing space");
   return s;
 }
 const entry = validate(ENTRY);
